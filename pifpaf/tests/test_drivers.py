@@ -40,6 +40,7 @@ from pifpaf.drivers import httpbin
 from pifpaf.drivers import influxdb
 from pifpaf.drivers import kafka
 from pifpaf.drivers import keystone
+from pifpaf.drivers import mariadb
 from pifpaf.drivers import memcached
 from pifpaf.drivers import mongodb
 from pifpaf.drivers import mysql
@@ -257,6 +258,21 @@ class TestDrivers(testtools.TestCase):
             f.url)
         self._run(
             "mysql --no-defaults -S %s -e 'SHOW TABLES;' pifpaf" % f.socket)
+
+    @testtools.skipUnless(shutil.which("mariadbd"),
+                          "mariadbd not found")
+    def test_mariadb(self):
+        f = self.useFixture(mariadb.MariaDBDriver())
+        self.assertEqual(
+            "mariadb://root@localhost/pifpaf?unix_socket=%s/mariadb.socket"
+            % f.tempdir,
+            os.getenv("PIFPAF_URL"))
+        self.assertEqual(
+            "mariadb://root@localhost/pifpaf?unix_socket=%s/mariadb.socket"
+            % f.tempdir,
+            f.url)
+        self._run(
+            "mariadb --no-defaults -S %s -e 'SHOW TABLES;' pifpaf" % f.socket)
 
     @testtools.skipUnless(shutil.which("pg_config"),
                           "pg_config not found")
