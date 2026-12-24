@@ -3,10 +3,16 @@ queue_rules:
     queue_conditions:
       - label!=work-in-progress
       - "#approved-reviews-by>=1"
-      - check-success=test (py310)
+      - check-success=test (py311)
+      - check-success=test (py312)
+      - check-success=test (py313)
+      - check-success=test (py314)
       - check-success=test (pep8)
     merge_conditions:
-      - check-success=test (py310)
+      - check-success=test (py311)
+      - check-success=test (py312)
+      - check-success=test (py313)
+      - check-success=test (py314)
       - check-success=test (pep8)
     merge_method: squash
 
